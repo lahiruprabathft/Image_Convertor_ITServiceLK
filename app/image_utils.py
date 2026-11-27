@@ -1,12 +1,10 @@
 from pathlib import Path
 from PIL import Image, ImageOps
 
-
 def image_info(path: Path) -> tuple[int, int, str]:
     with Image.open(path) as image:
         image = ImageOps.exif_transpose(image)
-        return image.width, image.height, image.format or path.suffix.lstrip(".").upper()
-
+        return image.width, image.height, image.format or path.suffix.lstrip('.').upper()
 
 def human_size(size: int) -> str:
     value = float(size)
